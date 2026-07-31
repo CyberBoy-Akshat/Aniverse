@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aniverse — Discover Amazing Anime</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+  
+  <!-- Background Glows -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+  
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <i class="fas fa-infinity"></i>
+        <span class="logo-text">Ani</span><span class="logo-accent">verse</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#trending">Trending</a></li>
+        <li><a href="#seasonal">Seasonal</a></li>
+        <li><a href="#top-rated">Top Rated</a></li>
+        <li><a href="#manga">Manga</a></li>
+        <li><a href="#spotlight">Spotlight</a></li>
+        <li><a href="#myList">My List</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button class="icon-btn magnetic" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="icon-btn magnetic" onclick="openShortcuts()" title="Shortcuts">
+          <i class="fas fa-keyboard"></i>
+        </button>
+        <button class="icon-btn mobile-menu-btn magnetic" onclick="toggleMobileMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMobileMenu()">Home</a>
+    <a href="#trending" onclick="closeMobileMenu()">Trending</a>
+    <a href="#seasonal" onclick="closeMobileMenu()">Seasonal</a>
+    <a href="#top-rated" onclick="closeMobileMenu()">Top Rated</a>
+    <a href="#manga" onclick="closeMobileMenu()">Manga</a>
+    <a href="#spotlight" onclick="closeMobileMenu()">Spotlight</a>
+    <a href="#myList" onclick="closeMobileMenu()">My List</a>
+  </div>
+  
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="particles-container" id="particles"></div>
+    <div class="hero-content container">
+      
+      <h1 class="reveal-up">
+        <span class="gradient-text">The Infinite</span><br>
+        <span class="gradient-text-2">Anime Universe</span>
+      </h1>
+      
+      <div class="hero-typing reveal-up">
+        <span id="typingText"></span><span class="typing-cursor">|</span>
+      </div>
+      
+      <div class="hero-buttons reveal-up">
+        <button class="btn btn-primary magnetic" onclick="scrollToSection('trending')">
+          <i class="fas fa-rocket"></i> Start Exploring
+        </button>
+        <button class="btn btn-secondary magnetic" onclick="fetchRandomAnime()">
+          <i class="fas fa-dice"></i> Random Anime
+        </button>
+      </div>
+
+  </section>
+  
+  <!-- Quote Section -->
+  <section class="quote-section">
+    <div class="container">
+      <div class="quote-card reveal-up">
+        <i class="fas fa-quote-left quote-icon"></i>
+        <p class="quote-text" id="quoteText">Loading today's wisdom...</p>
+        <p class="quote-author" id="quoteAuthor">— Anime</p>
+        <button class="btn btn-sm btn-secondary magnetic" onclick="nextQuote()" style="margin-top: 20px;">
+          <i class="fas fa-refresh"></i> New Quote
+        </button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Search Section -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-wrapper reveal-up">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search for anime, manga, characters...">
+        <button class="btn btn-primary search-btn magnetic" onclick="searchAnime()">
+          Search
+        </button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Advanced Filters -->
+  <div class="advanced-filters" id="advancedFilters">
+    <div class="container">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label><i class="fas fa-film"></i> Format</label>
+          <select id="filterFormat">
+            <option value="">Any</option>
+            <option value="TV">TV</option>
+            <option value="TV_SHORT">TV Short</option>
+            <option value="MOVIE">Movie</option>
+            <option value="SPECIAL">Special</option>
+            <option value="OVA">OVA</option>
+            <option value="ONA">ONA</option>
+            <option value="MUSIC">Music</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label><i class="fas fa-circle-play"></i> Status</label>
+          <select id="filterStatus">
+            <option value="">Any</option>
+            <option value="RELEASING">Releasing</option>
+            <option value="FINISHED">Finished</option>
+            <option value="NOT_YET_RELEASED">Not Yet Released</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label><i class="fas fa-calendar"></i> Year</label>
+          <select id="filterYear">
+            <option value="">Any</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2020">2020</option>
+            <option value="2015">2015</option>
+            <option value="2010">2010</option>
+            <option value="2000">2000</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label><i class="fas fa-star"></i> Min Score</label>
+          <select id="filterMinScore">
+            <option value="">Any</option>
+            <option value="90">9.0+</option>
+            <option value="85">8.5+</option>
+            <option value="80">8.0+</option>
+            <option value="75">7.5+</option>
+            <option value="70">7.0+</option>
+            <option value="60">6.0+</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <button class="btn btn-primary magnetic" onclick="applyAdvancedFilters()">
+            <i class="fas fa-check"></i> Apply
+          </button>
+          <button class="btn btn-secondary magnetic" onclick="clearAdvancedFilters()">
+            <i class="fas fa-eraser"></i> Clear
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Genre Section -->
+  <section class="genre-section">
+    <div class="container">
+      <div class="genre-header">
+        <div class="genre-chips">
+          <button class="genre-chip active" data-genre="">All</button>
+          <button class="genre-chip" data-genre="Action">Action</button>
+          <button class="genre-chip" data-genre="Adventure">Adventure</button>
+          <button class="genre-chip" data-genre="Comedy">Comedy</button>
+          <button class="genre-chip" data-genre="Drama">Drama</button>
+          <button class="genre-chip" data-genre="Fantasy">Fantasy</button>
+          <button class="genre-chip" data-genre="Romance">Romance</button>
+          <button class="genre-chip" data-genre="Sci-Fi">Sci-Fi</button>
+          <button class="genre-chip" data-genre="Slice of Life">Slice of Life</button>
+          <button class="genre-chip" data-genre="Horror">Horror</button>
+          <button class="genre-chip" data-genre="Mystery">Mystery</button>
+          <button class="genre-chip" data-genre="Sports">Sports</button>
+          <button class="genre-chip" data-genre="Isekai">Isekai</button>
+          <button class="genre-chip" data-genre="Mecha">Mecha</button>
+        </div>
+        
+        <div class="sort-controls">
+          <label>Sort:</label>
+          <select id="sortSelect" onchange="applySort()">
+            <option value="TRENDING_DESC">Trending</option>
+            <option value="POPULARITY_DESC">Popular</option>
+            <option value="SCORE_DESC">Highest Rated</option>
+            <option value="START_DATE_DESC">Newest</option>
+            <option value="FAVOURITES_DESC">Most Favorited</option>
+          </select>
+          <button class="icon-btn magnetic" onclick="toggleAdvancedFilters()" title="Advanced filters">
+            <i class="fas fa-sliders"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Trending Section -->
+  <section class="anime-section" id="trending">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-fire"></i>
+          <span>Trending Now</span>
+          <span class="live-badge">
+            <span class="live-dot"></span>
+            LIVE
+          </span>
+        </h2>
+        <button class="btn btn-secondary btn-sm magnetic" onclick="loadMore('trending')">
+          <i class="fas fa-plus"></i> Load More
+        </button>
+      </div>
+      <div class="anime-grid" id="trendingGrid"></div>
+    </div>
+  </section>
+  
+  <!-- Seasonal Section -->
+  <section class="anime-section" id="seasonal">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-leaf"></i>
+          <span>This Season</span>
+        </h2>
+      </div>
+      <div class="anime-grid" id="seasonalGrid"></div>
+    </div>
+  </section>
+  
+  <!-- Top Rated Section -->
+  <section class="anime-section" id="top-rated">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-trophy"></i>
+          <span>All-Time Top Rated</span>
+        </h2>
+      </div>
+      <div class="anime-grid" id="topRatedGrid"></div>
+    </div>
+  </section>
+  
+  <!-- Manga Section -->
+  <section class="anime-section" id="manga">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-book"></i>
+          <span>Popular Manga</span>
+        </h2>
+      </div>
+      <div class="anime-grid" id="mangaGrid"></div>
+    </div>
+  </section>
+  
+  <!-- Character Spotlight Section -->
+  <section class="anime-section" id="spotlight">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-star"></i>
+          <span>Character Spotlight</span>
+        </h2>
+        <button class="btn btn-secondary btn-sm magnetic" onclick="loadSpotlight()">
+          <i class="fas fa-shuffle"></i> Shuffle
+        </button>
+      </div>
+      <div class="spotlight-carousel" id="spotlightCarousel"></div>
+    </div>
+  </section>
+  
+  <!-- My List Section -->
+  <section class="anime-section" id="myList">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-heart"></i>
+          <span>My Watchlist</span>
+        </h2>
+        <div class="list-tabs">
+          <button class="list-tab active" onclick="filterWatchlist('all')">All</button>
+          <button class="list-tab" onclick="filterWatchlist('watching')">Watching</button>
+          <button class="list-tab" onclick="filterWatchlist('completed')">Completed</button>
+          <button class="list-tab" onclick="filterWatchlist('plan')">Plan to Watch</button>
+        </div>
+      </div>
+      <div class="anime-grid" id="myListGrid">
+        <div class="empty-state">
+          <i class="fas fa-heart-broken"></i>
+          <p>Your watchlist is empty. Click the ❤️ on any anime to add it!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Statistics Section -->
+  <section class="anime-section" id="stats">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-chart-line"></i>
+          <span>Your Statistics</span>
+        </h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <i class="fas fa-film"></i>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Anime</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill"></div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <i class="fas fa-play-circle"></i>
+          <div class="stat-value" id="statWatching">0</div>
+          <div class="stat-label">Watching</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill watching"></div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <i class="fas fa-check-circle"></i>
+          <div class="stat-value" id="statCompleted">0</div>
+          <div class="stat-label">Completed</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill completed"></div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <i class="fas fa-clock"></i>
+          <div class="stat-value" id="statHours">0h 0m</div>
+          <div class="stat-label">Estimated Hours</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill hours"></div>
+          </div>
+        </div>
+        
+        <div class="stat-card full-width">
+          <i class="fas fa-tags"></i>
+          <div class="stat-label" style="margin-bottom: 12px;">Top Genres</div>
+          <div class="stat-genres" id="statGenres">
+            <span class="stat-genre-tag">No data yet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <i class="fas fa-infinity"></i>
+            <span class="logo-text">Ani</span><span class="logo-accent">verse</span>
+          </a>
+          <p>Your ultimate gateway to the anime universe.</p>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#trending">Trending</a></li>
+            <li><a href="#seasonal">Seasonal</a></li>
+            <li><a href="#top-rated">Top Rated</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Features</h4>
+          <ul>
+            <li><a href="#manga">Manga</a></li>
+            <li><a href="#myList">My List</a></li>
+            <li><a href="#stats">Statistics</a></li>
+            <li><a href="#" onclick="openShortcuts(); return false;">Shortcuts</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2026 Aniverse. All rights reserved.</p>
+        <p class="made-with-love">Made with <i class="fas fa-heart"></i> by Akshat Arora</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+    <svg class="progress-ring" width="50" height="50">
+      <circle class="progress-ring-bg" cx="25" cy="25" r="16"></circle>
+      <circle class="progress-ring-fill" id="progressRingFill" cx="25" cy="25" r="16"></circle>
+    </svg>
+  </button>
+  
+  <!-- Anime Detail Modal -->
+  <div class="modal-overlay" id="animeModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  
+  <!-- Compare Modal -->
+  <div class="modal-overlay" id="compareModal">
+    <div class="modal-content compare-content">
+      <button class="close-btn" onclick="closeCompare()">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2 class="compare-title">
+        <i class="fas fa-scale-balanced"></i> Compare Anime
+      </h2>
+      <div class="compare-grid">
+        <div class="compare-slot" id="compareSlot1">
+          <div class="compare-empty">
+            <i class="fas fa-plus-circle"></i>
+            <p>Click an anime to add</p>
+          </div>
+        </div>
+        <div class="compare-vs">VS</div>
+        <div class="compare-slot" id="compareSlot2">
+          <div class="compare-empty">
+            <i class="fas fa-plus-circle"></i>
+            <p>Click an anime to add</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Shortcuts Modal -->
+  <div class="modal-overlay" id="shortcutsModal">
+    <div class="modal-content shortcuts-content">
+      <button class="close-btn" onclick="closeShortcuts()">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2 class="shortcuts-title">
+        <i class="fas fa-keyboard"></i> Keyboard Shortcuts
+      </h2>
+      <div class="shortcuts-list">
+        <div class="shortcut-item">
+          <span>Focus search</span>
+          <span class="key">/</span>
+        </div>
+        <div class="shortcut-item">
+          <span>Close modal</span>
+          <span class="key">Esc</span>
+        </div>
+        <div class="shortcut-item">
+          <span>Random anime</span>
+          <span class="key">R</span>
+        </div>
+        <div class="shortcut-item">
+          <span>Toggle theme</span>
+          <span class="key">T</span>
+        </div>
+        <div class="shortcut-item">
+          <span>Show shortcuts</span>
+          <span class="key">?</span>
+        </div>
+        <div class="shortcut-item">
+          <span>Compare mode</span>
+          <span class="key">C</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
