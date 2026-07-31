@@ -1218,4 +1218,160 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn = e.target.closest('.btn, .icon-btn, .genre-chip, .list-tab');
     if (btn) createRipple(e, btn);
   });
+
+  // --- Enhanced Interactive Features ---
+  
+  // Mouse Trail Effect
+  let mouseTrailTimeout;
+  document.addEventListener('mousemove', (e) => {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      clearTimeout(mouseTrailTimeout);
+      const trail = document.createElement('div');
+      trail.className = 'mouse-trail';
+      trail.style.left = e.clientX + 'px';
+      trail.style.top = e.clientY + 'px';
+      document.body.appendChild(trail);
+      
+      setTimeout(() => {
+        trail.style.opacity = '0';
+        trail.style.transform = 'scale(0.5)';
+      }, 50);
+      
+      setTimeout(() => trail.remove(), 500);
+      
+      mouseTrailTimeout = setTimeout(() => {}, 100);
+    }
+  });
+
+  // Sparkle Effect on Click
+  document.addEventListener('click', (e) => {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      for (let i = 0; i < 8; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = e.clientX + 'px';
+        sparkle.style.top = e.clientY + 'px';
+        const angle = (i / 8) * Math.PI * 2;
+        const velocity = 30 + Math.random() * 30;
+        sparkle.style.transform = `translate(${Math.cos(angle) * velocity}px, ${Math.sin(angle) * velocity}px)`;
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+      }
+    }
+  });
+
+  // Add interactive classes to elements
+  function addInteractiveClasses() {
+    // Add hover-scale to anime cards
+    document.querySelectorAll('.anime-card').forEach(card => {
+      card.classList.add('hover-scale-card', 'gradient-border-animated', 'interactive-glow');
+    });
+
+    // Add wave text to logo
+    const logoText = document.querySelector('.logo-text');
+    if (logoText) {
+      logoText.innerHTML = logoText.textContent.split('').map((char, i) => 
+        `<span style="animation-delay: ${i * 0.05}s">${char}</span>`
+      ).join('');
+      logoText.classList.add('wave-text');
+    }
+
+    // Add neon effect to hero title
+    const heroTitle = document.querySelector('.hero h1');
+    if (heroTitle) {
+      heroTitle.classList.add('neon-text');
+    }
+
+    // Add pulse to live badge
+    const liveBadge = document.querySelector('.live-badge');
+    if (liveBadge) {
+      liveBadge.classList.add('pulse-interactive');
+    }
+
+    // Add float to particles
+    document.querySelectorAll('.particle').forEach(p => {
+      p.classList.add('float-interactive');
+    });
+
+    // Add shimmer to buttons
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.classList.add('shimmer-interactive');
+    });
+
+    // Add tooltip to icon buttons
+    document.querySelectorAll('.icon-btn').forEach(btn => {
+      const title = btn.getAttribute('title');
+      if (title) {
+        btn.classList.add('interactive-tooltip');
+        btn.setAttribute('data-tooltip', title);
+      }
+    });
+
+    // Add glitch effect to random anime button
+    const randomBtn = document.querySelector('button[onclick="fetchRandomAnime()"]');
+    if (randomBtn) {
+      randomBtn.classList.add('glitch-hover');
+      randomBtn.setAttribute('data-text', 'Random Anime');
+    }
+
+    // Add rainbow border to theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    if (themeBtn) {
+      themeBtn.classList.add('rainbow-border');
+    }
+
+    // Add elastic bounce to stat cards
+    document.querySelectorAll('.stat-card').forEach((card, i) => {
+      card.classList.add('elastic-bounce');
+      card.style.animationDelay = `${i * 0.1}s`;
+    });
+
+    // Add tilt effect to character cards
+    document.querySelectorAll('.character-card, .spotlight-card').forEach(card => {
+      card.classList.add('tilt-card');
+      const inner = card.querySelector('.character-info, .spotlight-info');
+      if (inner) inner.classList.add('tilt-content');
+    });
+
+    // Add typing dots to loading states
+    document.querySelectorAll('.loading-dots').forEach(el => {
+      el.innerHTML = '<span></span><span></span><span></span>';
+      el.classList.add('typing-dots');
+    });
+  }
+
+  // Confetti Celebration
+  function triggerConfetti(x, y) {
+    const colors = ['#8b5cf6', '#3b82f6', '#ec4899', '#22c55e', '#fbbf24'];
+    for (let i = 0; i < 50; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = x + 'px';
+      confetti.style.top = y + 'px';
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+      confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 4000);
+    }
+  }
+
+  // Trigger confetti on adding to watchlist
+  const originalToggleWatchlist = window.toggleWatchlist;
+  if (originalToggleWatchlist) {
+    window.toggleWatchlist = function(id, status = 'watching') {
+      const result = originalToggleWatchlist(id, status);
+      if (result && !state.watchlist.some(w => w.id === id)) {
+        const btn = event.target.closest('button');
+        if (btn) {
+          const rect = btn.getBoundingClientRect();
+          triggerConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+      }
+      return result;
+    };
+  }
+
+  // Initialize enhanced features after DOM is loaded
+  setTimeout(addInteractiveClasses, 100);
 });
