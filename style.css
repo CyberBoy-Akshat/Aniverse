@@ -1382,6 +1382,544 @@ body {
 /* --- Magnetic Button Effect --- */
 .magnetic { transition: transform 0.2s ease-out; }
 
+/* --- Enhanced Interactive Elements --- */
+.interactive-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-glow::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+.interactive-glow:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --- Pulse Animation for Live Elements --- */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px var(--primary-glow), 0 0 10px var(--primary-glow); }
+  50% { box-shadow: 0 0 15px var(--primary-glow), 0 0 25px var(--primary-glow), 0 0 35px var(--primary-glow); }
+}
+
+.pulse-interactive {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* --- Floating Animation --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-interactive {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* --- Shimmer Effect --- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-interactive {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* --- Ripple Click Effect --- */
+.click-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.click-ripple::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s, opacity 0.6s;
+  pointer-events: none;
+}
+
+.click-ripple.clicked::before {
+  width: 300px;
+  height: 300px;
+  opacity: 0;
+}
+
+/* --- Hover Scale Cards --- */
+.hover-scale-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hover-scale-card:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Gradient Border Animation --- */
+@keyframes gradient-border {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-border-animated {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 16px;
+}
+
+.gradient-border-animated::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+  background-size: 300% 300%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: gradient-border 3s ease infinite;
+}
+
+.gradient-border-animated:hover::before {
+  opacity: 1;
+}
+
+/* --- Sparkle Effect --- */
+.sparkle-container {
+  position: relative;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkle-anim 1s ease-out forwards;
+}
+
+@keyframes sparkle-anim {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* --- Wave Text Animation --- */
+@keyframes wave-text {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-5px); }
+  75% { transform: translateY(5px); }
+}
+
+.wave-text span {
+  display: inline-block;
+  animation: wave-text 1.5s ease-in-out infinite;
+}
+
+.wave-text span:nth-child(odd) { animation-delay: 0.1s; }
+.wave-text span:nth-child(even) { animation-delay: 0.2s; }
+
+/* --- Glitch Effect on Hover --- */
+@keyframes glitch-1 {
+  0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+  40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 2px); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(1px, -2px); }
+}
+
+@keyframes glitch-2 {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+  20% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(30% 0 20% 0); transform: translate(2px, 1px); }
+  60% { clip-path: inset(10% 0 80% 0); transform: translate(-1px, -2px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 2px); }
+  100% { clip-path: inset(70% 0 10% 0); transform: translate(-2px, 1px); }
+}
+
+.glitch-hover:hover {
+  animation: glitch-1 0.3s infinite;
+}
+
+.glitch-hover:hover::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 2px;
+  text-shadow: -1px 0 #ff00c1;
+  top: 0;
+  color: var(--text-main);
+  animation: glitch-2 0.3s infinite reverse;
+}
+
+/* --- Neon Glow Text --- */
+.neon-text {
+  text-shadow: 
+    0 0 5px var(--primary),
+    0 0 10px var(--primary),
+    0 0 20px var(--primary),
+    0 0 40px var(--primary-glow);
+  animation: neon-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neon-pulse {
+  from { text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary), 0 0 20px var(--primary-glow); }
+  to { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 40px var(--primary-glow), 0 0 80px var(--primary-glow); }
+}
+
+/* --- Rotate on Hover --- */
+.rotate-hover {
+  transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.rotate-hover:hover {
+  transform: rotate(360deg);
+}
+
+/* --- Bounce on Hover --- */
+@keyframes bounce-hover {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.bounce-hover:hover {
+  animation: bounce-hover 0.5s ease-in-out;
+}
+
+/* --- Slide Reveal Animation --- */
+@keyframes slide-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.slide-reveal {
+  animation: slide-reveal 0.6s ease-out;
+}
+
+/* --- Fade Stagger Animation */
+@keyframes fade-stagger {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-stagger {
+  animation: fade-stagger 0.5s ease-out backwards;
+}
+
+/* --- Interactive Tooltip --- */
+.interactive-tooltip {
+  position: relative;
+}
+
+.interactive-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px) scale(0.8);
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.interactive-tooltip:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px) scale(1);
+}
+
+/* --- Progress Bar Fill Animation --- */
+@keyframes progress-fill {
+  from { width: 0; }
+}
+
+.progress-animated {
+  animation: progress-fill 1.5s ease-out forwards;
+}
+
+/* --- Skeleton Loading Animation --- */
+@keyframes skeleton-loading {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-glass) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* --- Tilt Card Container --- */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.tilt-card .tilt-content {
+  transform: translateZ(30px);
+}
+
+/* --- Mouse Trail Effect --- */
+.mouse-trail {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  pointer-events: none;
+  z-index: 99997;
+  opacity: 0.6;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+/* --- Confetti Effect --- */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 99996;
+  animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* --- Spin Load Animation --- */
+@keyframes spin-load {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-load {
+  animation: spin-load 1s linear infinite;
+}
+
+/* --- Elastic Bounce --- */
+@keyframes elastic-bounce {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.elastic-bounce {
+  animation: elastic-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* --- Glow Pulse Border --- */
+@keyframes glow-pulse-border {
+  0%, 100% { border-color: var(--primary); box-shadow: 0 0 5px var(--primary-glow); }
+  50% { border-color: var(--accent); box-shadow: 0 0 20px var(--primary-glow), 0 0 30px var(--accent); }
+}
+
+.glow-pulse-border {
+  animation: glow-pulse-border 2s ease-in-out infinite;
+}
+
+/* --- Swirl Entrance --- */
+@keyframes swirl-in {
+  from { transform: rotate(-180deg) scale(0); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+.swirl-in {
+  animation: swirl-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* --- Typing Indicator Dots --- */
+.typing-dots span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  margin: 0 2px;
+  animation: typing-dot 1.4s infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* --- Image Hover Overlay --- */
+.image-hover-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-hover-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.image-hover-overlay:hover::after {
+  left: 100%;
+}
+
+/* --- Zoom Parallax --- */
+.zoom-parallax {
+  transition: transform 0.5s ease;
+}
+
+.zoom-parallax:hover {
+  transform: scale(1.1);
+}
+
+/* --- Shake on Error/Alert --- */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake-anim {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* --- Flip Card --- */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* --- Rainbow Border --- */
+@keyframes rainbow-border {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.rainbow-border {
+  position: relative;
+}
+
+.rainbow-border::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+  background-size: 400% 400%;
+  z-index: -1;
+  animation: rainbow-border 3s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.rainbow-border:hover::before {
+  opacity: 1;
+}
+
+/* --- Sticky Note Effect --- */
+.sticky-note {
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.sticky-note::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+}
+
+.sticky-note:hover {
+  transform: rotate(-2deg) scale(1.02);
+}
+
+/* --- Liquid Fill Animation --- */
+@keyframes liquid-fill {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.liquid-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-fill::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 40%;
+  animation: liquid-fill 4s ease-in-out infinite;
+}
+
 /* --- Footer --- */
 .footer {
   background: var(--bg-card); border-top: 1px solid var(--border);
