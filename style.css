@@ -1465,4 +1465,26 @@ body {
   .hero-stats { gap: 16px; }
   .hero-stat-value { font-size: 1.8rem; }
   .scroll-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+  
+  /* Show 2 anime cards per row on mobile for horizontal layout */
+  .anime-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .anime-card img {
+    height: 200px;
+  }
+  
+  .anime-card {
+    border-radius: 12px;
+  }
+  
+  .anime-card-info {
+    padding: 10px;
+  }
+  
+  .anime-card-title {
+    font-size: 0.85rem;
+  }
 }
