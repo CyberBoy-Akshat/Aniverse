@@ -1469,22 +1469,61 @@ body {
   /* Show 2 anime cards per row on mobile for horizontal layout */
   .anime-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-  
-  .anime-card img {
-    height: 200px;
+    gap: 10px;
   }
   
   .anime-card {
-    border-radius: 12px;
+    border-radius: 10px;
+  }
+  
+  .anime-card img {
+    height: 180px;
+    object-fit: cover;
   }
   
   .anime-card-info {
-    padding: 10px;
+    padding: 8px;
   }
   
-  .anime-card-title {
+  .anime-card-info h3 {
     font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+  
+  .anime-meta {
+    font-size: 0.75rem;
+  }
+  
+  .watchlist-btn {
+    width: 32px;
+    height: 32px;
+    top: 8px;
+    right: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra small phones - ensure 2 cards still fit nicely */
+@media (max-width: 400px) {
+  .anime-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .anime-card img {
+    height: 150px;
+  }
+  
+  .anime-card-info {
+    padding: 6px;
+  }
+  
+  .anime-card-info h3 {
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+  }
+  
+  .anime-meta {
+    font-size: 0.7rem;
   }
 }
