@@ -683,6 +683,7 @@ body {
 
 .anime-grid {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
 }
 
@@ -903,18 +904,6 @@ body {
   width: 100%; height: 320px; object-fit: cover;
   transition: transform 0.5s;
   display: block;
-}
-
-@media (max-width: 768px) {
-  .anime-card img {
-    height: 180px;
-  }
-}
-
-@media (max-width: 400px) {
-  .anime-card img {
-    height: 150px;
-  }
 }
 
 .anime-card:hover img { transform: scale(1.08); }
@@ -1620,8 +1609,79 @@ body {
 }
 
 /* --- Responsive --- */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.5rem; }
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: flex; }
+  .modal-anime-detail { grid-template-columns: 1fr; }
+  .footer-content { flex-direction: column; gap: 32px; }
+  .filters-grid { flex-direction: column; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .genre-header { flex-direction: column; align-items: stretch; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-vs { transform: rotate(90deg); }
+  .hero-stats { gap: 16px; }
+  .hero-stat-value { font-size: 1.8rem; }
+  .scroll-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+  
+  /* Show 2 anime cards per row on mobile for horizontal layout */
+  .anime-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .anime-card {
+    border-radius: 10px;
+  }
+  
+  .anime-card img {
+    height: 180px;
+    object-fit: cover;
+  }
+  
+  .anime-card-info {
+    padding: 8px;
+  }
+  
+  .anime-card-info h3 {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+  
+  .anime-meta {
+    font-size: 0.75rem;
+  }
+  
+  .watchlist-btn {
+    width: 32px;
+    height: 32px;
+    top: 8px;
+    right: 8px;
+    font-size: 0.9rem;
+  }
+}
 
 /* Extra small phones - ensure 2 cards still fit nicely */
 @media (max-width: 400px) {
-  .hero h1 { font-size: 2rem; }
+  .anime-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .anime-card img {
+    height: 150px;
+  }
+  
+  .anime-card-info {
+    padding: 6px;
+  }
+  
+  .anime-card-info h3 {
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+  }
+  
+  .anime-meta {
+    font-size: 0.7rem;
+  }
 }
