@@ -683,156 +683,8 @@ body {
 
 .anime-grid {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
-}
-
-@media (min-width: 769px) {
-  .anime-grid {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .hero h1 { font-size: 2.5rem; }
-  .nav-links { display: none; }
-  .mobile-menu-btn { display: flex; }
-  .footer-content { flex-direction: column; gap: 32px; }
-  .filters-grid { flex-direction: column; }
-  .section-header { flex-direction: column; align-items: flex-start; }
-  .genre-header { flex-direction: column; align-items: stretch; }
-  .compare-grid { grid-template-columns: 1fr; }
-  .compare-vs { transform: rotate(90deg); }
-  .hero-stats { gap: 16px; }
-  .hero-stat-value { font-size: 1.8rem; }
-  .scroll-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
-  
-  .anime-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-  
-  .anime-card-info {
-    padding: 8px;
-  }
-  
-  .anime-card-info h3 {
-    font-size: 0.85rem;
-    margin-bottom: 8px;
-  }
-  
-  .anime-meta {
-    font-size: 0.75rem;
-  }
-  
-  .watchlist-btn {
-    width: 32px;
-    height: 32px;
-    top: 8px;
-    right: 8px;
-    font-size: 0.9rem;
-  }
-  
-  .modal-content {
-    max-height: 95vh;
-    margin: 10px;
-  }
-  
-  .modal-anime-detail {
-    grid-template-columns: 120px 1fr;
-    gap: 16px;
-    padding: 16px;
-  }
-  
-  .modal-anime-image {
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  
-  .modal-anime-image img {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    object-fit: cover;
-    border-radius: 12px;
-  }
-  
-  .modal-anime-info h2 {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-  }
-  
-  .modal-anime-info p {
-    font-size: 0.85rem;
-    margin-bottom: 8px;
-  }
-  
-  .modal-tabs {
-    margin: 12px 0;
-  }
-  
-  .modal-tab {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-  }
-  
-  .modal-actions {
-    gap: 8px;
-  }
-  
-  .modal-action-btn {
-    padding: 8px 12px;
-    font-size: 0.75rem;
-  }
-}
-
-@media (max-width: 400px) {
-  .anime-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-  
-  .anime-card-info {
-    padding: 6px;
-  }
-  
-  .anime-card-info h3 {
-    font-size: 0.75rem;
-    margin-bottom: 6px;
-  }
-  
-  .anime-meta {
-    font-size: 0.7rem;
-  }
-  
-  .modal-anime-detail {
-    grid-template-columns: 100px 1fr;
-    padding: 12px;
-    gap: 12px;
-  }
-  
-  .modal-anime-image img {
-    max-height: none;
-    height: auto;
-  }
-  
-  .modal-anime-info h2 {
-    font-size: 1.1rem;
-  }
-  
-  .modal-anime-info p {
-    font-size: 0.8rem;
-  }
-  
-  .modal-tab {
-    padding: 6px 10px;
-    font-size: 0.75rem;
-  }
-  
-  .modal-action-btn {
-    padding: 6px 10px;
-    font-size: 0.7rem;
-  }
 }
 
 /* --- Skeleton Loading --- */
@@ -894,18 +746,6 @@ body {
   width: 100%; height: 320px; object-fit: cover;
   transition: transform 0.5s;
   display: block;
-}
-
-@media (max-width: 768px) {
-  .anime-card img {
-    height: 180px;
-  }
-}
-
-@media (max-width: 400px) {
-  .anime-card img {
-    height: 150px;
-  }
 }
 
 .anime-card:hover img { transform: scale(1.08); }
@@ -1611,11 +1451,6 @@ body {
 }
 
 /* --- Responsive --- */
-
-/* Extra small phones - ensure 2 cards still fit nicely */
-@media (max-width: 400px) {
-  .hero h1 { font-size: 2rem; }
-=======
 @media (max-width: 768px) {
   .hero h1 { font-size: 2.5rem; }
   .nav-links { display: none; }
@@ -1691,5 +1526,4 @@ body {
   .anime-meta {
     font-size: 0.7rem;
   }
->>>>>> main
 }
