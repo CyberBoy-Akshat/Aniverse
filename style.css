@@ -738,7 +738,7 @@ body {
   }
   
   .modal-anime-detail {
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 1fr;
     gap: 16px;
     padding: 16px;
   }
@@ -747,14 +747,19 @@ body {
     position: relative;
     border-radius: 12px;
     overflow: hidden;
+    max-width: 200px;
+    margin: 0 auto;
   }
   
   .modal-anime-image img {
     width: 100%;
-    height: 100%;
-    max-height: none;
+    height: auto;
     object-fit: cover;
     border-radius: 12px;
+  }
+  
+  .modal-anime-info {
+    text-align: center;
   }
   
   .modal-anime-info h2 {
@@ -767,8 +772,13 @@ body {
     margin-bottom: 8px;
   }
   
+  .genres {
+    justify-content: center;
+  }
+  
   .modal-tabs {
     margin: 12px 0;
+    justify-content: center;
   }
   
   .modal-tab {
@@ -778,6 +788,7 @@ body {
   
   .modal-actions {
     gap: 8px;
+    justify-content: center;
   }
   
   .modal-action-btn {
@@ -806,14 +817,12 @@ body {
   }
   
   .modal-anime-detail {
-    grid-template-columns: 100px 1fr;
     padding: 12px;
     gap: 12px;
   }
   
-  .modal-anime-image img {
-    max-height: none;
-    height: auto;
+  .modal-anime-image {
+    max-width: 150px;
   }
   
   .modal-anime-info h2 {
