@@ -1,3 +1,9 @@
+```
+# Compiled and binary files
+*.pyc
+*.class
+*.o
+*.obj
 # Compiled and build artifacts
 *.pyc
 __pycache__/
@@ -11,6 +17,33 @@ __pycache__/
 *.out
 
 # Dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+target/
+.gradle/
+
+# Build artifacts
+dist/
+build/
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Logs
+*.log
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
 .venv/
 venv/
 node_modules/
@@ -68,3 +101,4 @@ htmlcov/
 *.tar.bz2
 *.tar.xz
 *.tar.zst
+```
