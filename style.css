@@ -696,7 +696,6 @@ body {
   .hero h1 { font-size: 2.5rem; }
   .nav-links { display: none; }
   .mobile-menu-btn { display: flex; }
-  .modal-anime-detail { grid-template-columns: 1fr; }
   .footer-content { flex-direction: column; gap: 32px; }
   .filters-grid { flex-direction: column; }
   .section-header { flex-direction: column; align-items: flex-start; }
@@ -710,11 +709,6 @@ body {
   .anime-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-  }
-  
-  .anime-card img {
-    height: 180px;
-    object-fit: cover;
   }
   
   .anime-card-info {
@@ -737,16 +731,32 @@ body {
     right: 8px;
     font-size: 0.9rem;
   }
+  
+  .modal-anime-detail {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .modal-content {
+    max-height: 95vh;
+    margin: 10px;
+  }
+  
+  .modal-anime-image img {
+    max-height: 300px;
+    object-fit: cover;
+  }
+  
+  .modal-anime-info h2 {
+    font-size: 1.5rem;
+  }
 }
 
 @media (max-width: 400px) {
   .anime-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
-  }
-  
-  .anime-card img {
-    height: 150px;
   }
   
   .anime-card-info {
@@ -760,6 +770,19 @@ body {
   
   .anime-meta {
     font-size: 0.7rem;
+  }
+  
+  .modal-anime-detail {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .modal-anime-image img {
+    max-height: 250px;
+  }
+  
+  .modal-anime-info h2 {
+    font-size: 1.3rem;
   }
 }
 
