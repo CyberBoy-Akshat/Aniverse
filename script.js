@@ -5,6 +5,9 @@ const state = {
   currentGenre: '',
   currentSort: 'TRENDING_DESC',
   trendingPage: 1,
+  seasonalPage: 1,
+  topRatedPage: 1,
+  mangaPage: 1,
   watchlist: JSON.parse(localStorage.getItem('aniverse_watchlist') || '[]'),
   currentAnime: null,
   compareSlots: [null, null],
@@ -472,7 +475,7 @@ async function fetchTrendingAnime(page = 1, append = false) {
   await loadData(query, 'trendingGrid', append);
 }
 
-async function fetchSeasonalAnime() {
+async function fetchSeasonalAnime(page = 1, append = false) {
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth() + 1;
@@ -483,16 +486,21 @@ async function fetchSeasonalAnime() {
   else if (month >= 7 && month <= 9) season = 'SUMMER';
   else season = 'FALL';
   
-  const query = buildQuery('POPULARITY_DESC', '', 1, 12, 'ANIME', year, null, null, null, season);
-  await loadData(query, 'seasonalGrid');
+  const query = buildQuery('POPULARITY_DESC', '', page, 12, 'ANIME', year, null, null, null, season);
+  state.seasonalPage = page;
+  await loadData(query, 'seasonalGrid', append);
 }
 
-async function fetchTopRatedAnime() {
-  await loadData(buildQuery('SCORE_DESC', '', 1, 12), 'topRatedGrid');
+async function fetchTopRatedAnime(page = 1, append = false) {
+  const query = buildQuery('SCORE_DESC', '', page, 12);
+  state.topRatedPage = page;
+  await loadData(query, 'topRatedGrid', append);
 }
 
-async function fetchManga() {
-  await loadData(buildQuery('POPULARITY_DESC', '', 1, 12, 'MANGA'), 'mangaGrid');
+async function fetchManga(page = 1, append = false) {
+  const query = buildQuery('POPULARITY_DESC', '', page, 12, 'MANGA');
+  state.mangaPage = page;
+  await loadData(query, 'mangaGrid', append);
 }
 
 // --- Search ---
@@ -518,6 +526,9 @@ async function searchAnime() {
 
 function loadMore(section) {
   if (section === 'trending') fetchTrendingAnime(state.trendingPage + 1, true);
+  else if (section === 'seasonal') fetchSeasonalAnime(state.seasonalPage + 1, true);
+  else if (section === 'topRated') fetchTopRatedAnime(state.topRatedPage + 1, true);
+  else if (section === 'manga') fetchManga(state.mangaPage + 1, true);
 }
 
 function applySort() {
