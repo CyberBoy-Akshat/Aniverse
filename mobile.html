@@ -614,15 +614,11 @@
       background: var(--bg-secondary);
       border-radius: 20px 20px 0 0;
       width: 100%;
-      max-height: 80vh;
+      max-height: 85vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 0;
       animation: slideUp 0.3s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
+      position: relative;
     }
 
     .modal-handle {
@@ -630,7 +626,318 @@
       height: 4px;
       background: var(--bg-elevated);
       border-radius: 2px;
-      margin: 0 auto 20px;
+      margin: 12px auto;
+      cursor: grab;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    /* --- Anime Detail Modal Styles --- */
+    .anime-detail {
+      position: relative;
+    }
+
+    .anime-detail-hero {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+    }
+
+    .anime-detail-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    }
+
+    .anime-detail-backdrop {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, var(--bg-secondary) 100%);
+    }
+
+    .anime-detail-actions {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .anime-detail-actions .icon-btn {
+      width: 36px;
+      height: 36px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      border: none;
+    }
+
+    .anime-detail-content {
+      padding: 0 20px 24px;
+      margin-top: -60px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .anime-detail-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .anime-detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .anime-detail-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(251, 191, 36, 0.15);
+      border-radius: 8px;
+      color: var(--warning);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .anime-detail-status {
+      padding: 6px 12px;
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .anime-detail-genres {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .anime-detail-genre {
+      padding: 4px 10px;
+      background: rgba(139, 92, 246, 0.15);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .anime-detail-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .anime-detail-buttons .btn {
+      flex: 1;
+    }
+
+    /* --- Section Indicator --- */
+    .scroll-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 0;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      animation: bounce 1.5s infinite;
+    }
+
+    .scroll-indicator i {
+      font-size: 0.9rem;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* --- Detail Sections --- */
+    .detail-section {
+      margin-bottom: 24px;
+    }
+
+    .detail-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .detail-section-title i {
+      color: var(--primary);
+    }
+
+    .detail-section-link {
+      font-size: 0.8rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* --- Synopsis --- */
+    .synopsis-text {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .synopsis-text.expanded {
+      -webkit-line-clamp: unset;
+    }
+
+    .synopsis-toggle {
+      display: block;
+      margin-top: 8px;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* --- Characters Grid --- */
+    .characters-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .characters-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .characters-scroll::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+
+    .characters-scroll::-webkit-scrollbar-thumb {
+      background: var(--bg-elevated);
+      border-radius: 2px;
+    }
+
+    .character-card {
+      flex: 0 0 80px;
+      text-align: center;
+    }
+
+    .character-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .character-name {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* --- Recommendations Grid --- */
+    .recommendations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .recommendation-card {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 2/3;
+    }
+
+    .recommendation-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .recommendation-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      display: flex;
+      align-items: flex-end;
+      padding: 6px;
+    }
+
+    .recommendation-title {
+      font-size: 0.7rem;
+      color: white;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.2;
+    }
+
+    /* --- Info Grid --- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .info-item {
+      padding: 12px;
+      background: var(--bg-card);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .info-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      font-weight: 500;
     }
 
     /* --- Toast Notification --- */
@@ -1125,12 +1432,164 @@
     function openModal(content) {
       document.getElementById('modalBody').innerHTML = content;
       document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeModal(event) {
       if (event.target === document.getElementById('modalOverlay')) {
         document.getElementById('modalOverlay').classList.remove('active');
+        document.body.style.overflow = '';
       }
+    }
+
+    // --- Open Anime Detail Modal ---
+    function openAnimeDetail(anime) {
+      const html = `
+        <div class="anime-detail">
+          <div class="anime-detail-hero">
+            <img class="anime-detail-image" src="${anime.image}" alt="${anime.title}">
+            <div class="anime-detail-backdrop"></div>
+            <div class="anime-detail-actions">
+              <button class="icon-btn" onclick="toggleFavorite('${anime.title}')">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="icon-btn" onclick="closeModal({target: document.getElementById('modalOverlay')})">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="anime-detail-content">
+            <h2 class="anime-detail-title">${anime.title}</h2>
+            
+            <div class="anime-detail-meta">
+              <div class="anime-detail-rating">
+                <i class="fas fa-star"></i>
+                ${anime.rating}
+              </div>
+              <div class="anime-detail-status">${anime.status || 'Airing'}</div>
+              <div class="anime-detail-status">${anime.episodes}</div>
+            </div>
+            
+            <div class="anime-detail-genres">
+              ${(anime.genres || ['Action', 'Fantasy']).map(g => `<span class="anime-detail-genre">${g}</span>`).join('')}
+            </div>
+            
+            <div class="anime-detail-buttons">
+              <button class="btn btn-primary" onclick="showToast('Starting playback...')">
+                <i class="fas fa-play"></i>
+                Watch Now
+              </button>
+              <button class="btn btn-secondary" onclick="toggleFavorite('${anime.title}')">
+                <i class="far fa-bookmark"></i>
+                Add to List
+              </button>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+              <i class="fas fa-chevron-down"></i>
+              <span>Swipe for more</span>
+            </div>
+            
+            <!-- Synopsis Section -->
+            <div class="detail-section">
+              <div class="detail-section-header">
+                <h3 class="detail-section-title">
+                  <i class="fas fa-file-alt"></i>
+                  Synopsis
+                </h3>
+              </div>
+              <p class="synopsis-text" id="synopsisText">${anime.synopsis || 'In a world filled with demons and titans, humanity struggles to survive. Follow the journey of brave heroes as they fight to protect what they love and discover the truth behind the mysteries that plague their world.'}</p>
+              <button class="synopsis-toggle" onclick="toggleSynopsis()">Read more</button>
+            </div>
+            
+            <!-- Characters Section -->
+            <div class="detail-section">
+              <div class="detail-section-header">
+                <h3 class="detail-section-title">
+                  <i class="fas fa-users"></i>
+                  Characters
+                </h3>
+                <a href="#" class="detail-section-link">See all</a>
+              </div>
+              <div class="characters-scroll">
+                ${(anime.characters || [{name: 'Tanjiro', image: 'https://via.placeholder.com/80'}, {name: 'Nezuko', image: 'https://via.placeholder.com/80'}, {name: 'Zenitsu', image: 'https://via.placeholder.com/80'}, {name: 'Inosuke', image: 'https://via.placeholder.com/80'}]).map(c => `
+                  <div class="character-card">
+                    <img class="character-image" src="${c.image}" alt="${c.name}">
+                    <div class="character-name">${c.name}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            
+            <!-- Info Grid -->
+            <div class="detail-section">
+              <div class="detail-section-header">
+                <h3 class="detail-section-title">
+                  <i class="fas fa-info-circle"></i>
+                  Information
+                </h3>
+              </div>
+              <div class="info-grid">
+                <div class="info-item">
+                  <div class="info-label">Japanese</div>
+                  <div class="info-value">${anime.japanese || 'Kimetsu no Yaiba'}</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Aired</div>
+                  <div class="info-value">${anime.aired || 'Apr 2019'}</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Studio</div>
+                  <div class="info-value">${anime.studio || 'ufotable'}</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Duration</div>
+                  <div class="info-value">${anime.duration || '24 min'}</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Recommendations Section -->
+            <div class="detail-section">
+              <div class="detail-section-header">
+                <h3 class="detail-section-title">
+                  <i class="fas fa-thumbs-up"></i>
+                  Recommendations
+                </h3>
+                <a href="#" class="detail-section-link">See all</a>
+              </div>
+              <div class="recommendations-grid">
+                ${(anime.recommendations || [{title: 'Naruto', image: 'https://via.placeholder.com/100'}, {title: 'Bleach', image: 'https://via.placeholder.com/100'}, {title: 'One Piece', image: 'https://via.placeholder.com/100'}]).map(r => `
+                  <div class="recommendation-card">
+                    <img class="recommendation-image" src="${r.image}" alt="${r.title}">
+                    <div class="recommendation-overlay">
+                      <div class="recommendation-title">${r.title}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      openModal(html);
+    }
+
+    // --- Toggle Synopsis Expand ---
+    function toggleSynopsis() {
+      const synopsis = document.getElementById('synopsisText');
+      const toggle = document.querySelector('.synopsis-toggle');
+      if (synopsis && toggle) {
+        synopsis.classList.toggle('expanded');
+        toggle.textContent = synopsis.classList.contains('expanded') ? 'Show less' : 'Read more';
+      }
+    }
+
+    // --- Toggle Favorite ---
+    function toggleFavorite(title) {
+      showToast(`${title} added to favorites!`);
     }
 
     // --- Sample Data Loader (Replace with API calls) ---
@@ -1138,19 +1597,83 @@
       const trendingContainer = document.getElementById('trendingScroll');
       const seasonalContainer = document.getElementById('seasonalGrid');
       
-      // Sample anime data
+      // Sample anime data with full details
       const sampleAnime = [
-        { title: 'Demon Slayer', image: 'https://via.placeholder.com/140x200', rating: '9.2', episodes: '26 eps' },
-        { title: 'Attack on Titan', image: 'https://via.placeholder.com/140x200', rating: '9.5', episodes: '87 eps' },
-        { title: 'One Piece', image: 'https://via.placeholder.com/140x200', rating: '9.0', episodes: '1000+ eps' },
-        { title: 'Jujutsu Kaisen', image: 'https://via.placeholder.com/140x200', rating: '8.9', episodes: '24 eps' },
-        { title: 'My Hero Academia', image: 'https://via.placeholder.com/140x200', rating: '8.5', episodes: '113 eps' },
-        { title: 'Chainsaw Man', image: 'https://via.placeholder.com/140x200', rating: '8.7', episodes: '12 eps' }
+        { 
+          title: 'Demon Slayer', 
+          image: 'https://via.placeholder.com/140x200', 
+          rating: '9.2', 
+          episodes: '26 eps',
+          status: 'Completed',
+          genres: ['Action', 'Fantasy'],
+          synopsis: 'In a world where demons roam the earth, Tanjiro Kamado becomes a demon slayer to avenge his family and cure his sister.',
+          japanese: 'Kimetsu no Yaiba',
+          aired: 'Apr 2019 - Sep 2019',
+          studio: 'ufotable',
+          duration: '24 min per ep',
+          characters: [
+            {name: 'Tanjiro', image: 'https://via.placeholder.com/80'},
+            {name: 'Nezuko', image: 'https://via.placeholder.com/80'},
+            {name: 'Zenitsu', image: 'https://via.placeholder.com/80'},
+            {name: 'Inosuke', image: 'https://via.placeholder.com/80'}
+          ],
+          recommendations: [
+            {title: 'Naruto', image: 'https://via.placeholder.com/100'},
+            {title: 'Bleach', image: 'https://via.placeholder.com/100'},
+            {title: 'One Piece', image: 'https://via.placeholder.com/100'}
+          ]
+        },
+        { 
+          title: 'Attack on Titan', 
+          image: 'https://via.placeholder.com/140x200', 
+          rating: '9.5', 
+          episodes: '87 eps',
+          status: 'Completed',
+          genres: ['Action', 'Drama'],
+          synopsis: 'Humanity fights for survival against giant humanoid Titans that have brought civilization to the brink of extinction.',
+          japanese: 'Shingeki no Kyojin',
+          aired: 'Apr 2013 - Apr 2023',
+          studio: 'Wit Studio, MAPPA',
+          duration: '24 min per ep'
+        },
+        { 
+          title: 'One Piece', 
+          image: 'https://via.placeholder.com/140x200', 
+          rating: '9.0', 
+          episodes: '1000+ eps',
+          status: 'Airing',
+          genres: ['Adventure', 'Comedy'],
+          synopsis: 'Monkey D. Luffy explores the Grand Line with his diverse crew of pirates, named the Straw Hat Pirates.'
+        },
+        { 
+          title: 'Jujutsu Kaisen', 
+          image: 'https://via.placeholder.com/140x200', 
+          rating: '8.9', 
+          episodes: '24 eps',
+          status: 'Completed',
+          genres: ['Action', 'Supernatural']
+        },
+        { 
+          title: 'My Hero Academia', 
+          image: 'https://via.placeholder.com/140x200', 
+          rating: '8.5', 
+          episodes: '113 eps',
+          status: 'Completed',
+          genres: ['Action', 'Superhero']
+        },
+        { 
+          title: 'Chainsaw Man', 
+          image: 'https://via.placeholder.com/140x200', 
+          rating: '8.7', 
+          episodes: '12 eps',
+          status: 'Completed',
+          genres: ['Action', 'Horror']
+        }
       ];
 
       // Load trending cards
       trendingContainer.innerHTML = sampleAnime.map(anime => `
-        <div class="card-horizontal" onclick="openModal('<h2>${anime.title}</h2><p>Rating: ${anime.rating}</p>')">
+        <div class="card-horizontal" onclick="openAnimeDetail(${JSON.stringify(anime).replace(/'/g, "&#39;")})">
           <img class="card-image" src="${anime.image}" alt="${anime.title}" loading="lazy">
           <div class="card-overlay">
             <div class="card-title">${anime.title}</div>
@@ -1167,7 +1690,7 @@
 
       // Load seasonal cards
       seasonalContainer.innerHTML = sampleAnime.slice(0, 4).map(anime => `
-        <div class="card-vertical" onclick="openModal('<h2>${anime.title}</h2><p>Rating: ${anime.rating}</p>')">
+        <div class="card-vertical" onclick="openAnimeDetail(${JSON.stringify(anime).replace(/'/g, "&#39;")})">
           <img class="card-image" src="${anime.image}" alt="${anime.title}" loading="lazy">
           <div class="card-content">
             <div class="card-title">${anime.title}</div>
